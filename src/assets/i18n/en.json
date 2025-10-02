@@ -1,0 +1,61 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "search": "Search",
+    "filter": "Filter",
+    "clear": "Clear",
+    "close": "Close",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "ok": "OK",
+    "error": "Error",
+    "success": "Success",
+    "warning": "Warning",
+    "info": "Info"
+  },
+  "league": {
+    "title": "Football League Simulation",
+    "dashboard": "Dashboard",
+    "standings": "Standings",
+    "matches": "Matches",
+    "schedule": "Schedule",
+    "teams": "Teams",
+    "season": "Season",
+    "week": "Week",
+    "play": "Play",
+    "simulate": "Simulate",
+    "reset": "Reset",
+    "champion": "Champion"
+  },
+  "standings": {
+    "position": "Pos",
+    "team": "Team",
+    "played": "P",
+    "won": "W",
+    "drawn": "D",
+    "lost": "L",
+    "goalsFor": "GF",
+    "goalsAgainst": "GA",
+    "goalDifference": "GD",
+    "points": "Pts",
+    "statsLegend": "Statistics Legend",
+    "positionLegend": "Position Legend",
+    "noData": "No team data available yet"
+  },
+  "matches": {
+    "home": "Home",
+    "away": "Away",
+    "score": "Score",
+    "result": "Result",
+    "date": "Date",
+    "time": "Time",
+    "venue": "Venue",
+    "referee": "Referee"
+  }
+}

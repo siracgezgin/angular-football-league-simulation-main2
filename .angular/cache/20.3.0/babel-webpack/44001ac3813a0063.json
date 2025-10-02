@@ -1,0 +1,1 @@
+{"ast":null,"code":"export var MatchResult = /*#__PURE__*/function (MatchResult) {\n  MatchResult[\"HOME_WIN\"] = \"HOME_WIN\";\n  MatchResult[\"AWAY_WIN\"] = \"AWAY_WIN\";\n  MatchResult[\"DRAW\"] = \"DRAW\";\n  return MatchResult;\n}(MatchResult || {});","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}

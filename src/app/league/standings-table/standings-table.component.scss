@@ -1,0 +1,679 @@
+/* Modern Standings Table - Fixed Layout */
+.standings-table {
+  width: 100%;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transform: translateZ(0); /* GPU acceleration for crisp rendering */
+  backface-visibility: hidden; /* Prevent blur on zoom */
+  
+  /* Header */
+  .standings-header {
+    display: grid;
+    grid-template-columns: 50px 60px 200px 50px 50px 50px 50px 50px 50px 70px;
+    gap: 0;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background: var(--gray-100);
+    border-bottom: 2px solid var(--gray-300);
+    border-image: none; /* Prevent border blur */
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    font-variant-numeric: tabular-nums;
+    min-height: 3.5rem; /* Fixed row height - 56px */
+    line-height: 1.4; /* Optimized line height */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    
+    .clickable-header {
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+      
+      &:hover {
+        background-color: var(--primary-bg);
+        transform: translateY(-1px);
+        color: var(--primary-color);
+      }
+      
+      &:active {
+        transform: translateY(0);
+      }
+    }
+    
+    /* Column positioning - Grid layout with consistent spacing */
+    .col-position { 
+      grid-column: 1;
+      text-align: center; 
+      border-right: 1px solid #e5e7eb;
+      padding-right: 0.5rem;
+    }
+    .col-points { 
+      grid-column: 2;
+      text-align: center; 
+      font-weight: 700; 
+      border-right: 1px solid #e5e7eb;
+      padding-right: 0.5rem;
+    }
+    .col-team { 
+      grid-column: 3;
+      border-right: 2px solid #d1d5db; /* Daha kalın border - takım kategorisi */
+      padding-right: 0.5rem;
+    }
+    .col-stat:nth-child(4) { 
+      grid-column: 4;
+      text-align: right; 
+      padding: 0.5rem; 
+      border-right: 1px solid #e5e7eb;
+      font-size: 0.75rem;
+      font-weight: 700;
+      min-width: 2rem;
+    }
+    .col-stat:nth-child(5) { 
+      grid-column: 5;
+      text-align: right; 
+      padding: 0.5rem; 
+      border-right: 1px solid #e5e7eb;
+      font-size: 0.75rem;
+      font-weight: 700;
+      min-width: 2rem;
+    }
+    .col-stat:nth-child(6) { 
+      grid-column: 6;
+      text-align: right; 
+      padding: 0.5rem; 
+      border-right: 1px solid #e5e7eb;
+      font-size: 0.75rem;
+      font-weight: 700;
+      min-width: 2rem;
+    }
+    .col-stat:nth-child(7) { 
+      grid-column: 7;
+      text-align: right; 
+      padding: 0.5rem; 
+      border-right: 1px solid #e5e7eb;
+      font-size: 0.75rem;
+      font-weight: 700;
+      min-width: 2rem;
+    }
+    .col-stat:nth-child(8) { 
+      grid-column: 8;
+      text-align: right; 
+      padding: 0.5rem; 
+      border-right: 1px solid #e5e7eb;
+      font-size: 0.75rem;
+      font-weight: 700;
+      min-width: 2rem;
+    }
+    .col-stat:nth-child(9) { 
+      grid-column: 9;
+      text-align: right; 
+      padding: 0.5rem; 
+      border-right: 1px solid #e5e7eb;
+      font-size: 0.75rem;
+      font-weight: 700;
+      min-width: 2rem;
+    }
+    .col-stat:nth-child(10) { 
+      grid-column: 10;
+      text-align: right; 
+      padding: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      min-width: 2rem;
+    }
+  }
+  
+  /* Rows */
+  .standings-row {
+    display: grid;
+    grid-template-columns: 50px 60px 200px 50px 50px 50px 50px 50px 50px 70px;
+    gap: 0;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #f3f4f6;
+    border-image: none; /* Prevent border blur */
+    transition: all 0.3s ease;
+    cursor: pointer;
+    min-height: 3.5rem; /* Fixed row height - 56px */
+    line-height: 1.4; /* Optimized line height */
+    position: relative;
+    
+    &:hover {
+      background-color: #f8fafc;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      border-left: 3px solid var(--primary-color);
+      
+      .team-avatar {
+        transform: scale(1.05);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      
+      .points-badge {
+        transform: scale(1.1);
+        box-shadow: 0 4px 8px rgba(59, 130, 246, 0.4);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      
+      .col-stat .stat-number {
+        transform: scale(1.05);
+        transition: transform 0.2s ease;
+      }
+      
+      .col-position .position-number {
+        transform: scale(1.05);
+        transition: transform 0.2s ease;
+      }
+    }
+    
+    &:last-child {
+      border-bottom: none;
+    }
+    
+    /* Position Column */
+    .col-position {
+      grid-column: 1;
+      text-align: center;
+      
+      .position-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375rem;
+        
+        .position-number {
+          font-size: 1rem;
+          font-weight: 700;
+          font-variant-numeric: tabular-nums; /* Tabular numbers */
+        }
+        
+        .position-icon {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 1rem;
+          height: 1rem;
+        }
+      }
+    }
+    
+    /* Points Column */
+    .col-points {
+      grid-column: 2;
+      text-align: center;
+      
+      .points-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.25rem;
+        height: 1.75rem;
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        color: white;
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums; /* Tabular numbers */
+        box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+        margin: 0 auto; /* Ortalama */
+        transition: all 0.3s ease;
+      }
+    }
+    
+    /* Team Column */
+    .col-team {
+      grid-column: 3;
+      
+      .team-content {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        
+        .team-avatar {
+          width: 2.25rem;
+          height: 2.25rem;
+          border-radius: 50%;
+          background: linear-gradient(135deg, #6b7280, #374151);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: white;
+          font-size: 0.9375rem;
+          font-weight: 700;
+          flex-shrink: 0;
+          margin-right: 0.75rem; /* Tutarlı aralık */
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+          transition: all 0.3s ease;
+        }
+        
+        .team-info {
+          display: flex;
+          flex-direction: column;
+          gap: 0.25rem;
+          min-width: 0;
+          
+          .team-name {
+            font-weight: 600;
+            color: #111827;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+          
+          .champion-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.75rem;
+            color: #d97706;
+            font-weight: 600;
+            white-space: nowrap;
+            background-color: #fef3c7;
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.25rem;
+          }
+        }
+      }
+    }
+    
+    /* Statistics Columns */
+    .col-stat {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end; /* Sağa hizalama */
+      font-weight: 600;
+      color: #374151;
+      font-variant-numeric: tabular-nums;
+      padding-right: 0.5rem; /* Sağdan boşluk */
+      font-size: 0.75rem;
+      
+      .stat-number {
+        display: inline-block;
+        min-width: 1.5rem;
+        text-align: center;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: #1f2937;
+        font-size: 0.875rem;
+      }
+      
+      &.stat-won {
+        color: var(--success-color);
+        background-color: var(--success-bg);
+        border: 1px solid var(--success-color);
+        border-radius: 0.25rem;
+        padding: 0.125rem 0.25rem;
+        width: 2rem;
+        justify-content: center;
+        margin-left: auto; /* Sağa hizalama için */
+        font-weight: 700;
+        box-shadow: 0 1px 2px rgba(22, 163, 74, 0.3);
+      }
+      
+      &.stat-drawn {
+        color: var(--warning-color);
+        background-color: var(--warning-bg);
+        border: 1px solid var(--warning-color);
+        border-radius: 0.25rem;
+        padding: 0.125rem 0.25rem;
+        width: 2rem;
+        justify-content: center;
+        margin-left: auto; /* Sağa hizalama için */
+        font-weight: 700;
+        box-shadow: 0 1px 2px rgba(217, 119, 6, 0.3);
+      }
+      
+      &.stat-lost {
+        color: var(--danger-color);
+        background-color: var(--danger-bg);
+        border: 1px solid var(--danger-color);
+        border-radius: 0.25rem;
+        padding: 0.125rem 0.25rem;
+        width: 2rem;
+        justify-content: center;
+        margin-left: auto; /* Sağa hizalama için */
+        font-weight: 700;
+        box-shadow: 0 1px 2px rgba(220, 38, 38, 0.3);
+      }
+      
+      &.stat-positive {
+        color: var(--success-color);
+        background-color: var(--success-bg);
+        border: 1px solid var(--success-color);
+        border-radius: 0.25rem;
+        padding: 0.125rem 0.25rem;
+        font-weight: 700;
+        width: 2.5rem;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        margin-left: auto; /* Sağa hizalama için */
+      }
+      
+      &.stat-negative {
+        color: #991b1b; /* Daha koyu kırmızı - daha iyi kontrast */
+        background-color: #fee2e2;
+        border: 1px solid #ef4444; /* Erişilebilirlik için border */
+        border-radius: 0.25rem;
+        padding: 0.125rem 0.25rem;
+        font-weight: 700;
+        width: 2.5rem;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        margin-left: auto; /* Sağa hizalama için */
+      }
+      
+      &.stat-neutral {
+        color: #374151; /* Daha koyu gri - daha iyi kontrast */
+        background-color: #f3f4f6;
+        border: 1px solid #9ca3af; /* Erişilebilirlik için border */
+        border-radius: 0.25rem;
+        padding: 0.125rem 0.25rem;
+        font-weight: 700;
+        width: 2.5rem;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        margin-left: auto; /* Sağa hizalama için */
+      }
+    }
+  }
+  
+  /* Position-based styling - Tutarlı vurgular */
+  .champion-row {
+    background: linear-gradient(90deg, #fef3c7 0%, #fde68a 100%);
+    border-left: 4px solid #f59e0b;
+    box-shadow: 0 1px 3px rgba(245, 158, 11, 0.2);
+    
+    &:hover {
+      background: linear-gradient(90deg, #fde68a 0%, #fcd34d 100%);
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);
+    }
+    
+    .col-points .points-badge {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      box-shadow: 0 2px 4px rgba(245, 158, 11, 0.3);
+    }
+    
+    .position-icon svg {
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+    }
+  }
+  
+  .second-row {
+    background: linear-gradient(90deg, #f3f4f6 0%, #e5e7eb 100%);
+    border-left: 4px solid #6b7280;
+    box-shadow: 0 1px 3px rgba(107, 114, 128, 0.2);
+    
+    &:hover {
+      background: linear-gradient(90deg, #e5e7eb 0%, #d1d5db 100%);
+      box-shadow: 0 2px 6px rgba(107, 114, 128, 0.3);
+    }
+    
+    .col-points .points-badge {
+      background: linear-gradient(135deg, #6b7280, #4b5563);
+      box-shadow: 0 2px 4px rgba(107, 114, 128, 0.3);
+    }
+    
+    .position-icon svg {
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+    }
+  }
+  
+  .third-row {
+    background: linear-gradient(90deg, #fed7aa 0%, #fdba74 100%);
+    border-left: 4px solid #ea580c;
+    box-shadow: 0 1px 3px rgba(234, 88, 12, 0.2);
+    
+    &:hover {
+      background: linear-gradient(90deg, #fdba74 0%, #fb923c 100%);
+      box-shadow: 0 2px 6px rgba(234, 88, 12, 0.3);
+    }
+    
+    .col-points .points-badge {
+      background: linear-gradient(135deg, #ea580c, #c2410c);
+      box-shadow: 0 2px 4px rgba(234, 88, 12, 0.3);
+    }
+    
+    .position-icon svg {
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+    }
+  }
+  
+  .other-row {
+    &:nth-child(even) {
+      background-color: #fafafa;
+    }
+    
+    &:hover {
+      background-color: #f8fafc !important;
+    }
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .standings-table {
+    .standings-header,
+    .standings-row {
+      padding: 0.5rem 0.75rem;
+      
+      .col-position {
+        width: 55px;
+      }
+      
+      .col-points {
+        width: 55px;
+      }
+      
+      .col-team {
+        width: 180px;
+      }
+      
+      .col-stat {
+        width: 45px;
+        font-size: 0.875rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .standings-table {
+    overflow-x: auto;
+    
+    .standings-header,
+    .standings-row {
+      padding: 0.4rem 0.6rem;
+      min-width: 380px; /* Optimized for mobile */
+      grid-template-columns: 35px 45px 140px 35px 35px 35px 35px 35px 35px 55px;
+      
+      .col-position {
+        grid-column: 1;
+        font-size: 0.75rem;
+        
+        .position-content {
+          .position-number {
+            font-size: 0.875rem;
+          }
+        }
+      }
+      
+      .col-points {
+        grid-column: 2;
+        font-size: 0.75rem;
+        
+        .points-badge {
+          width: 1.5rem;
+          height: 1.25rem;
+          font-size: 0.75rem;
+        }
+      }
+      
+      .col-team {
+        grid-column: 3;
+        font-size: 0.75rem;
+        
+        .team-content {
+          .team-name {
+            font-size: 0.75rem;
+          }
+        }
+      }
+      
+      .col-stat {
+        font-size: 0.6875rem;
+        min-width: 1.5rem;
+        
+        .stat-number {
+          font-size: 0.6875rem;
+          min-width: 1.25rem;
+        }
+      }
+      
+      .col-team {
+        grid-column: 3;
+        
+        .team-content {
+          gap: 0.5rem;
+          
+          .team-avatar {
+            width: 1.5rem;
+            height: 1.5rem;
+            font-size: 0.6875rem;
+          }
+          
+          .team-info {
+            .team-name {
+              font-size: 0.75rem;
+            }
+            
+            .champion-badge {
+              font-size: 0.625rem;
+            }
+          }
+        }
+      }
+      
+      .col-stat {
+        font-size: 0.6875rem;
+        
+        .stat-number {
+          font-size: 0.6875rem;
+          min-width: 1.25rem;
+        }
+        
+        &.stat-positive,
+        &.stat-negative,
+        &.stat-neutral {
+          width: 1.75rem;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .standings-table {
+    .standings-header,
+    .standings-row {
+      min-width: 360px; /* Ultra optimized for small screens */
+      grid-template-columns: 35px 45px 120px 35px 35px 35px 35px 35px 35px 45px;
+      
+      .col-position {
+        grid-column: 1;
+      }
+      
+      .col-points {
+        grid-column: 2;
+      }
+      
+      .col-team {
+        grid-column: 3;
+      }
+      
+      .col-stat {
+        font-size: 0.625rem;
+        
+        .stat-number {
+          font-size: 0.625rem;
+          min-width: 1rem;
+        }
+        
+        &.stat-positive,
+        &.stat-negative,
+        &.stat-neutral {
+          width: 1.5rem;
+        }
+      }
+    }
+  }
+}
+
+/* Animations */
+@keyframes trophy-shine {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+.champion-row .position-icon svg {
+  animation: trophy-shine 2s ease-in-out infinite;
+}
+
+/* Extra Small Mobile */
+@media (max-width: 480px) {
+  .standings-table {
+    .standings-header,
+    .standings-row {
+      padding: 0.3rem 0.5rem;
+      min-width: 320px;
+      grid-template-columns: 30px 40px 120px 30px 30px 30px 30px 30px 30px 50px;
+      font-size: 0.65rem;
+    }
+    
+    .col-position {
+      .position-content {
+        .position-number {
+          font-size: 0.7rem;
+        }
+      }
+    }
+    
+    .col-points {
+      .points-badge {
+        width: 1.2rem;
+        height: 1rem;
+        font-size: 0.65rem;
+      }
+    }
+    
+    .col-team {
+      .team-content {
+        .team-name {
+          font-size: 0.65rem;
+        }
+      }
+    }
+    
+    .col-stat {
+      font-size: 0.6rem;
+      min-width: 1.2rem;
+      
+      .stat-number {
+        font-size: 0.6rem;
+        min-width: 1rem;
+      }
+    }
+  }
+}

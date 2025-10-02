@@ -1,0 +1,61 @@
+{
+  "common": {
+    "loading": "Yükleniyor...",
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "delete": "Sil",
+    "edit": "Düzenle",
+    "add": "Ekle",
+    "search": "Ara",
+    "filter": "Filtrele",
+    "clear": "Temizle",
+    "close": "Kapat",
+    "confirm": "Onayla",
+    "yes": "Evet",
+    "no": "Hayır",
+    "ok": "Tamam",
+    "error": "Hata",
+    "success": "Başarılı",
+    "warning": "Uyarı",
+    "info": "Bilgi"
+  },
+  "league": {
+    "title": "Futbol Ligi Simülasyonu",
+    "dashboard": "Ana Sayfa",
+    "standings": "Puan Durumu",
+    "matches": "Maçlar",
+    "schedule": "Fikstür",
+    "teams": "Takımlar",
+    "season": "Sezon",
+    "week": "Hafta",
+    "play": "Oyna",
+    "simulate": "Simüle Et",
+    "reset": "Sıfırla",
+    "champion": "Şampiyon"
+  },
+  "standings": {
+    "position": "Sıra",
+    "team": "Takım",
+    "played": "O",
+    "won": "G",
+    "drawn": "B",
+    "lost": "M",
+    "goalsFor": "A",
+    "goalsAgainst": "Y",
+    "goalDifference": "+/-",
+    "points": "P",
+    "statsLegend": "İstatistik Açıklamaları",
+    "positionLegend": "Pozisyon Açıklamaları",
+    "noData": "Henüz takım verisi bulunmuyor"
+  },
+  "matches": {
+    "home": "Ev Sahibi",
+    "away": "Deplasman",
+    "score": "Skor",
+    "result": "Sonuç",
+    "date": "Tarih",
+    "time": "Saat",
+    "venue": "Stadyum",
+    "referee": "Hakem"
+  }
+}

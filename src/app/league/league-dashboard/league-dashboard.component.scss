@@ -1,0 +1,223 @@
+/* Modern League Dashboard Styles - Tailwind CSS Compatible */
+
+// SCSS Variables
+$primary-blue: #3b82f6;
+$secondary-indigo: #6366f1;
+$slate-900: #0f172a;
+$blue-900: #1e3a8a;
+$indigo-900: #312e81;
+
+// Animation Variables
+$animation-duration-fast: 0.2s;
+$animation-duration-normal: 0.3s;
+$animation-duration-slow: 0.6s;
+$animation-duration-shimmer: 2s;
+
+// Spacing Variables
+$spacing-xs: 0.25rem;
+$spacing-sm: 0.5rem;
+$spacing-md: 1rem;
+$spacing-lg: 1.5rem;
+$spacing-xl: 2rem;
+
+// Border Radius Variables
+$border-radius-sm: 0.5rem;
+$border-radius-md: 1rem;
+$border-radius-lg: 1.5rem;
+$border-radius-xl: 2rem;
+
+// Shadow Variables
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+$shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+$shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+$shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+$shadow-glow: 0 0 30px rgba(59, 130, 246, 0.3);
+
+// Breakpoint Variables
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+
+// Transition Variables
+$transition-fast: all $animation-duration-fast ease;
+$transition-normal: all $animation-duration-normal ease;
+$transition-smooth: all $animation-duration-normal cubic-bezier(0.4, 0, 0.2, 1);
+
+// Glassmorphism Variables
+$glass-bg: rgba(255, 255, 255, 0.1);
+$glass-bg-hover: rgba(255, 255, 255, 0.15);
+$glass-border: rgba(255, 255, 255, 0.2);
+$glass-blur: blur(10px);
+
+.league-dashboard {
+  // CSS Custom Properties for dynamic theming
+  --primary-color: #{$primary-blue};
+  --secondary-color: #{$secondary-indigo};
+  --glass-bg: #{$glass-bg};
+  --glass-bg-hover: #{$glass-bg-hover};
+  --glass-border: #{$glass-border};
+  --shadow-glow: #{$shadow-glow};
+  --transition-smooth: #{$transition-smooth};
+  /* Custom animations */
+  .animate-bounce-in {
+    animation: bounceIn $animation-duration-slow ease-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp $animation-duration-normal ease-out;
+  }
+  
+  .animate-spin {
+    animation: spin 1s linear infinite;
+  }
+  
+  /* Professional header enhancements */
+  .header-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .stat-card {
+    backdrop-filter: $glass-blur;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    transition: var(--transition-smooth);
+    
+    &:hover {
+      background: var(--glass-bg-hover);
+      transform: translateY(-2px);
+      box-shadow: $shadow-xl;
+    }
+  }
+  
+  .progress-bar {
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    position: relative;
+    overflow: hidden;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      animation: shimmer $animation-duration-shimmer infinite;
+    }
+  }
+}
+
+/* Custom keyframe animations */
+@keyframes bounceIn {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  0% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Custom hover effects for cards */
+.bg-white {
+  transition: $transition-normal;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-xl;
+  }
+}
+
+/* Custom button hover effects */
+button {
+  transition: $transition-fast;
+  
+  &:hover:not(:disabled) {
+    transform: scale(1.05);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: $breakpoint-md) {
+  .league-dashboard {
+    .text-4xl {
+      font-size: $spacing-xl;
+    }
+    
+    .text-5xl {
+      font-size: 2.5rem;
+    }
+    
+    .p-8 {
+      padding: $spacing-lg;
+    }
+    
+    .grid {
+      gap: $spacing-md;
+    }
+    
+    /* Mobile header adjustments */
+    .header-glow {
+      margin: 0 (-$spacing-md);
+      border-radius: $border-radius-md;
+    }
+    
+    .stat-card {
+      padding: 0.75rem;
+      
+      .text-3xl {
+        font-size: $spacing-lg;
+      }
+    }
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
+  .league-dashboard {
+    .stat-card {
+      .text-3xl {
+        font-size: 1.25rem;
+      }
+      
+      .text-sm {
+        font-size: 0.75rem;
+      }
+    }
+  }
+}

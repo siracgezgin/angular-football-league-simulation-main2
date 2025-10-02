@@ -1,0 +1,1 @@
+{"ast":null,"code":"import { LeagueDashboardComponent } from './league/league-dashboard/league-dashboard.component';\nexport const appRoutes = [{\n  path: '',\n  component: LeagueDashboardComponent\n}, {\n  path: '**',\n  redirectTo: ''\n}];","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}

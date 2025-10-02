@@ -1,0 +1,81 @@
+/* Modern Match Results Styles - Tailwind CSS Compatible */
+
+.match-results {
+  /* Custom match result styles */
+  .match-home-win {
+    border-left-color: #10b981;
+    
+    .home-team {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.1) 0%, transparent 100%);
+    }
+  }
+  
+  .match-away-win {
+    border-left-color: #ef4444;
+    
+    .away-team {
+      background: linear-gradient(90deg, transparent 0%, rgba(239, 68, 68, 0.1) 100%);
+    }
+  }
+  
+  .match-draw {
+    border-left-color: #f59e0b;
+    
+    .home-team,
+    .away-team {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.05) 0%, rgba(245, 158, 11, 0.05) 100%);
+    }
+  }
+  
+  .match-upcoming {
+    border-left-color: #6b7280;
+    opacity: 0.8;
+    
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+/* Custom animations for match cards */
+.match-card {
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* Loading skeleton animation */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .match-results {
+    .match-card {
+      .p-6 {
+        padding: 1rem;
+      }
+      
+      .text-lg {
+        font-size: 0.875rem;
+      }
+      
+      .text-3xl {
+        font-size: 1.5rem;
+      }
+    }
+  }
+}
